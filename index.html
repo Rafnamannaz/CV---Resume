@@ -8,57 +8,54 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <nav>
-    <div class="progress" aria-hidden="true"></div>
-    <a href="#qui">Qui suis-je ?</a>
-    <a href="#experiences">Expériences</a>
-    <a href="#formation">Formation</a>
-    <a href="#competences">Compétences</a>
-    <a href="#langues">Langues</a>
-    <a href="#soft">Soft skills</a>
-    <a href="#passions">Mes passions</a>
-    <a href="#random">Random facts</a>
-    <a href="#contact">Contact</a>
+
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="num">PN</span>
+      <span class="label">Prénom Nom</span>
+    </div>
+    <a href="#accueil" data-page="accueil"><span class="num">00</span><span class="label">Accueil</span></a>
+    <a href="#formation" data-page="formation"><span class="num">01</span><span class="label">Formation</span></a>
+    <a href="#interets" data-page="interets"><span class="num">02</span><span class="label">Centres d'intérêt</span></a>
+    <a href="#projets" data-page="projets"><span class="num">03</span><span class="label">Projets &amp; expériences</span></a>
+    <a href="#qui" data-page="qui"><span class="num">04</span><span class="label">Qui suis-je</span></a>
   </nav>
 
   <main>
-    <header class="terminal" id="qui">
-      <div class="term-bar">
-        <span class="dot rouge"></span><span class="dot jaune"></span><span class="dot vert"></span>
-        <span class="term-titre">prenom@lille: ~</span>
-      </div>
-      <pre class="term-corps"><span class="prompt">prenom@lille</span>:<span class="chemin">~</span>$ <span class="cmd">cat</span> <span class="option">--qui-suis-je</span> <span class="chaine">"presentation.txt"</span>
-<span class="titre">Prénom Nom</span>
+
+    <!-- ACCUEIL -->
+    <section class="page active" id="page-accueil">
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="dot rouge"></span><span class="dot jaune"></span><span class="dot vert"></span>
+          <span class="term-titre">prenom@lille: ~</span>
+        </div>
+        <pre class="term-corps"><span class="prompt">prenom@lille</span>:<span class="chemin">~</span>$ <span class="cmd">cat</span> <span class="option">--qui-suis-je</span> <span class="chaine">"presentation.txt"</span>
 <span class="cle">Formation</span>  BUT Informatique, 2e année, IUT de Lille
 <span class="cle">Lieu</span>       Lille, Hauts-de-France
 <span class="cle">Objectif</span>   Stage de 10 semaines à partir du 5 avril 2027
 
 <span class="prompt">prenom@lille</span>:<span class="chemin">~</span>$ <span class="curseur"></span></pre>
-    </header>
+      </div>
 
-    <p class="meta intro">
-      Étudiant en 2e année de BUT Informatique, je suis à la recherche d'un stage de 10 semaines à partir du 5 avril 2027.
-      Je me suis réorienté vers l'informatique après une prépa et un an en cycle ingénieur mécanique énergétique.
-      J'construis mon niveau de programmation par la pratique : environ 450 problèmes d'algorithmique sur LeetCode,
-      un stage en analyse d'imagerie médicale (Python) et des projets Java en équipe.
-    </p>
+      <h1 class="titre-page grand">Prénom<br>Nom</h1>
+      <p class="intro">
+        Étudiant en 2e année de BUT Informatique, je cherche un stage de 10 semaines à partir du 5 avril 2027.
+        Je me suis réorienté vers l'informatique après une prépa et un cycle ingénieur en mécanique énergétique.
+      </p>
 
-    <section id="experiences">
-      <h2>01. Expériences professionnelles</h2>
-      <article class="bloc">
-        <h3>Stage Data Scientist</h3>
-        <p class="meta">Sept. 2022 à déc. 2022 · Aïnoudo, Bio incubateur Eurasanté, Loos</p>
-        <ul>
-          <li>Création d'un algorithme d'analyse pour l'imagerie médicale en python.</li>
-          <li>Développement du back-end d'un site web pour la présentation de l'analyse d'images avec une application R Shiny (Javascript HTML CSS).</li>
-          <li>Implémentation de fonctionnalités dans une application client en python.</li>
-          <li>Analyse et exploitation de bases de données clients en python.</li>
-        </ul>
-      </article>
+      <div class="grille">
+        <a href="#formation" data-page="formation" class="tuile"><span class="n">01</span><span>Formation</span></a>
+        <a href="#interets" data-page="interets" class="tuile"><span class="n">02</span><span>Centres d'intérêt</span></a>
+        <a href="#projets" data-page="projets" class="tuile"><span class="n">03</span><span>Projets &amp; expériences</span></a>
+        <a href="#qui" data-page="qui" class="tuile"><span class="n">04</span><span>Qui suis-je</span></a>
+      </div>
     </section>
 
-    <section id="formation">
-      <h2>02. Diplômes et formations</h2>
+    <!-- FORMATION -->
+    <section class="page" id="page-formation">
+      <h1 class="titre-page">Formation</h1>
+
       <article class="bloc">
         <h3>BUT Informatique</h3>
         <p class="meta">Sept. 2025 à sept. 2028 · IUT de Lille, Villeneuve-d'Ascq</p>
@@ -94,12 +91,12 @@
 
       <article class="bloc">
         <h3>3e année, cycle ingénieur mécanique énergétique</h3>
-        <p class="meta">De 2020 à 2021 · INSA Hauts-de-France, Valenciennes</p>
+        <p class="meta">2020 à 2021 · INSA Hauts-de-France, Valenciennes</p>
       </article>
 
       <article class="bloc">
         <h3>Prépa CPGE TSI</h3>
-        <p class="meta">De 2018 à 2020 · Lycée Colbert, Tourcoing</p>
+        <p class="meta">2018 à 2020 · Lycée Colbert, Tourcoing</p>
       </article>
 
       <article class="bloc">
@@ -108,71 +105,29 @@
       </article>
     </section>
 
-    <section id="competences">
-      <h2>03. Compétences</h2>
+    <!-- CENTRES D'INTÉRÊT -->
+    <section class="page" id="page-interets">
+      <h1 class="titre-page">Centres d'intérêt</h1>
 
-      <div class="bloc">
-        <h3>Langages</h3>
-        <p class="meta">Solide</p>
-        <ul class="technos">
-          <li><img src="img/logoJava.png" alt="" width="22" height="22">Java</li>
-          <li><img src="img/logoPython.png" alt="" width="22" height="22">Python</li>
-          <li><img src="img/logoSQL.png" alt="" width="22" height="22">SQL (MySQL, PostgreSQL)</li>
-        </ul>
-        <p class="meta" style="margin-top:1rem">Pratiqué</p>
-        <ul class="technos">
-          <li><img src="img/logoJavaScript.png" alt="" width="22" height="22">JavaScript</li>
-          <li><img src="img/logoHTML.png" alt="" width="22" height="22">HTML/CSS</li>
-          <li><img src="img/logoR.png" alt="" width="22" height="22">R</li>
-          <li><img src="img/logoC.png" alt="" width="22" height="22">C</li>
-        </ul>
+      <div class="grille">
+        <article class="bloc">
+          <p class="n-bloc">A</p>
+          <h3>Jeux vidéo</h3>
+          <p class="meta">À compléter : ce que tu y joues, ce que tu en retires.</p>
+        </article>
+        <article class="bloc">
+          <p class="n-bloc">B</p>
+          <h3>Lecture</h3>
+          <p class="meta">À compléter : genres, auteurs, derniers livres.</p>
+        </article>
+        <article class="bloc">
+          <p class="n-bloc">C</p>
+          <h3>Sociologie</h3>
+          <p class="meta">À compléter : ce qui t'intéresse dans le sujet.</p>
+        </article>
       </div>
 
-      <div class="bloc">
-        <h3>Data et IA</h3>
-        <ul class="technos">
-          <li><img src="img/logoPandas.png" alt="" width="22" height="22">pandas</li>
-          <li><img src="img/logoScikitLearn.png" alt="" width="22" height="22">scikit-learn</li>
-          <li><img src="img/logoPowerBI.png" alt="" width="22" height="22">Power BI</li>
-          <li><img src="img/logoTableau.png" alt="" width="22" height="22">Tableau</li>
-          <li><img src="img/logoTalend.png" alt="" width="22" height="22">Talend</li>
-          <li><img src="img/logoGCP.png" alt="" width="22" height="22">Google Cloud</li>
-          <li><img src="img/logoDbt.png" alt="" width="22" height="22">dbt</li>
-          <li><img src="img/logoGit.png" alt="" width="22" height="22">Git</li>
-        </ul>
-        <p class="meta" style="margin-top:1rem">Machine learning : k-NN, réseaux de neurones</p>
-      </div>
-    </section>
-
-    <section id="langues">
-      <h2>04. Langues</h2>
-      <article class="bloc">
-        <h3>Anglais</h3>
-        <p class="meta">Acquis par la pratique : échanges oraux et écrits avec des locuteurs internationaux, lecture de documentation technique.</p>
-      </article>
-    </section>
-
-    <section id="soft">
-      <h2>05. Soft skills</h2>
-      <ul class="technos">
-        <li>Curiosité</li>
-        <li>Ouverture d'esprit</li>
-        <li>Agilité</li>
-        <li>Respect</li>
-      </ul>
-    </section>
-
-    <section id="passions">
-      <h2>06. Mes passions</h2>
-      <ul class="liste">
-        <li>Jeux vidéo</li>
-        <li>Lecture</li>
-        <li>Sociologie</li>
-      </ul>
-    </section>
-
-    <section id="random">
-      <h2>07. Random facts</h2>
+      <h2 class="sous-titre">Random facts</h2>
       <ul class="liste">
         <li>Fait surprenant n°1 : à compléter</li>
         <li>Fait surprenant n°2 : à compléter</li>
@@ -180,11 +135,112 @@
       </ul>
     </section>
 
-    <section id="contact">
-      <h2>08. Contact</h2>
+    <!-- PROJETS & EXPÉRIENCES -->
+    <section class="page" id="page-projets">
+      <h1 class="titre-page">Projets &amp; expériences</h1>
+
+      <article class="bloc">
+        <h3>Stage Data Scientist</h3>
+        <p class="meta">Sept. 2022 à déc. 2022 · Aïnoudo, Bio incubateur Eurasanté, Loos</p>
+        <ul>
+          <li>Création d'un algorithme d'analyse pour l'imagerie médicale en Python.</li>
+          <li>Développement du back-end d'un site web pour la présentation de l'analyse d'images, avec une application R Shiny (JavaScript, HTML, CSS).</li>
+          <li>Implémentation de fonctionnalités dans une application client en Python.</li>
+          <li>Analyse et exploitation de bases de données clients en Python.</li>
+        </ul>
+      </article>
+
+      <article class="bloc">
+        <h3>Jeu boursier textuel</h3>
+        <p class="meta">Projet d'équipe, BUT Informatique · Java</p>
+        <ul>
+          <li>Architecture en packages (modèle, moteur, score, interface).</li>
+          <li>Rôle de Scrum master et d'architecte système.</li>
+        </ul>
+      </article>
+
+      <article class="bloc">
+        <h3>SAÉ Classification</h3>
+        <p class="meta">BUT Informatique · Java</p>
+        <ul>
+          <li>Chargement de jeux de données CSV, visualisation en nuages de points 2D.</li>
+          <li>Implémentation de la classification k-NN.</li>
+        </ul>
+      </article>
+
+      <article class="bloc">
+        <h3>Projets de fin de formation</h3>
+        <p class="meta">Le Wagon, Lille · 2023</p>
+        <ul>
+          <li>Analyse de données pour une néobanque.</li>
+          <li>Tableau de bord Jupyter Notebook pour l'analyse et le machine learning.</li>
+          <li>Élaboration et analyse de profils types (personas).</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- QUI SUIS-JE -->
+    <section class="page" id="page-qui">
+      <h1 class="titre-page">Qui suis-je</h1>
+
+      <p class="intro">
+        Je construis mon niveau de programmation par la pratique : environ 450 problèmes d'algorithmique
+        sur LeetCode, un stage en analyse d'imagerie médicale en Python et des projets Java en équipe.
+      </p>
+
+      <h2 class="sous-titre">Langages</h2>
+      <div class="bloc">
+        <p class="meta">Solide</p>
+        <ul class="technos">
+          <li><img src="img/logoJava.png" alt="" width="20" height="20">Java</li>
+          <li><img src="img/logoPython.png" alt="" width="20" height="20">Python</li>
+          <li><img src="img/logoSQL.png" alt="" width="20" height="20">SQL (MySQL, PostgreSQL)</li>
+        </ul>
+        <p class="meta espace">Pratiqué</p>
+        <ul class="technos">
+          <li><img src="img/logoJavaScript.png" alt="" width="20" height="20">JavaScript</li>
+          <li><img src="img/logoHTML.png" alt="" width="20" height="20">HTML/CSS</li>
+          <li><img src="img/logoR.png" alt="" width="20" height="20">R</li>
+          <li><img src="img/logoC.png" alt="" width="20" height="20">C</li>
+        </ul>
+      </div>
+
+      <h2 class="sous-titre">Data et IA</h2>
+      <div class="bloc">
+        <ul class="technos">
+          <li><img src="img/logoPandas.png" alt="" width="20" height="20">pandas</li>
+          <li><img src="img/logoScikitLearn.png" alt="" width="20" height="20">scikit-learn</li>
+          <li><img src="img/logoPowerBI.png" alt="" width="20" height="20">Power BI</li>
+          <li><img src="img/logoTableau.png" alt="" width="20" height="20">Tableau</li>
+          <li><img src="img/logoTalend.png" alt="" width="20" height="20">Talend</li>
+          <li><img src="img/logoGCP.png" alt="" width="20" height="20">Google Cloud</li>
+          <li><img src="img/logoDbt.png" alt="" width="20" height="20">dbt</li>
+          <li><img src="img/logoGit.png" alt="" width="20" height="20">Git</li>
+        </ul>
+        <p class="meta espace">Machine learning : k-NN, réseaux de neurones</p>
+      </div>
+
+      <h2 class="sous-titre">Langues</h2>
+      <div class="bloc">
+        <h3>Anglais</h3>
+        <p class="meta">Acquis par la pratique : échanges oraux et écrits avec des locuteurs internationaux, lecture de documentation technique.</p>
+      </div>
+
+      <h2 class="sous-titre">Soft skills</h2>
+      <ul class="technos">
+        <li>Curiosité</li>
+        <li>Ouverture d'esprit</li>
+        <li>Agilité</li>
+        <li>Respect</li>
+      </ul>
+
+      <h2 class="sous-titre">Contact</h2>
       <p><a href="mailto:ton@email.fr">ton@email.fr</a></p>
       <p><a href="https://github.com/ton-pseudo">GitHub</a> · <a href="https://www.linkedin.com/in/ton-profil">LinkedIn</a></p>
     </section>
+
   </main>
+
+  <canvas id="transition" aria-hidden="true"></canvas>
 </body>
 </html>

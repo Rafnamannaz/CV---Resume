@@ -1,241 +1,457 @@
 :root {
-  --fond: #f2f4f3;
-  --texte: #49111c;
-  --discret: #a9927d;
-  --bordure: #5e503f;
-  --tag-fond: #49111c;
-  --violet-fonce: #0a0908;
-  --violet-texte: #f2f4f3;
-  --jaune: #49111c;
-  color-scheme: light;
+    --fond: #f3efe6;
+    --fond-bloc: #fbf9f4;
+    --texte: #111111;
+    --discret: #5b5548;
+    --violet: #6b2fd9;
+    --violet-fonce: #4a16a8;
+    --police: "Space Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: var(--fond);
-  color: var(--texte);
-  line-height: 1.65;
-  display: flex;
-  min-height: 100vh;
+    font-family: var(--police);
+    background-color: var(--fond);
+    background-image:
+        linear-gradient(rgba(17, 17, 17, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, .05) 1px, transparent 1px);
+    background-size: 36px 36px;
+    color: var(--texte);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
 }
 
-/* Navigation à gauche */
-nav {
+/* ---------- Navigation : repliée à gauche, se déploie au survol ---------- */
+
+.nav {
   position: sticky;
   top: 0;
-  width: 240px;
-  height: 100vh;
   flex-shrink: 0;
-  padding: 4rem 1.5rem;
-  background: var(--violet-fonce);
+  height: 100vh;
+  width: 72px;
+  background: var(--fond);
+  border-right: 2px solid var(--texte);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: .25rem;
+  padding: 1.5rem 0;
+  transition: width .35s ease;
 }
 
-nav a {
-  padding: .55rem .8rem;
-  color: #e6dcff;
-  text-decoration: none;
-  border-radius: 6px;
-  transition: background .2s, color .2s;
+.nav:hover,
+.nav:focus-within { width: 270px; }
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 0 1.5rem 22px;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--texte);
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-nav a:hover,
-nav a:focus-visible {
-  background: var(--jaune);
-  color: var(--violet-fonce);
-  outline: none;
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem 0 .9rem 22px;
+    color: var(--texte);
+    text-decoration: none;
+    white-space: nowrap;
+    border-left: 4px solid transparent;
+    transition: color .2s, background .2s, border-color .2s;
 }
 
-nav a.active {
-  color: var(--jaune);
-  font-weight: 600;
+.nav a .num {
+    font-weight: 700;
+    min-width: 2ch;
 }
 
-/* Barre de progression collée au bord droit de la nav */
-.progress {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 4px;
-  height: calc(var(--p, 0) * 100%);
-  background: var(--jaune);
-  transition: height .1s linear;
+.nav a:hover,
+.nav a:focus-visible,
+.nav a.active {
+    color: var(--violet);
+    border-left-color: var(--violet);
+    outline: none;
 }
+
+.nav a.active {
+    background: rgba(107, 47, 217, .08);
+}
+
+/* Les libellés n'apparaissent qu'une fois la nav déployée */
+.label {
+    opacity: 0;
+    transition: opacity .15s;
+}
+
+.nav:hover .label,
+.nav:focus-within .label {
+    opacity: 1;
+    transition-delay: .15s;
+}
+
+/* ---------- Mise en page ---------- */
 
 main {
   flex: 1;
-  max-width: 820px;
-  padding: 4rem 3rem;
+  min-width: 0;
+  max-width: 1000px;
+  padding: 4rem 3.5rem;
+  min-height: 100vh;
 }
 
-/* Console façon GNOME Terminal (Debian) */
-.terminal {
-  background: #111111;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 4rem;
-  box-shadow: 0 6px 24px rgba(30, 11, 61, .25);
+.page {
+    display: none;
 }
 
-.term-bar {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  padding: .6rem .9rem;
-  background: #2e2e2e;
+.page.active {
+    display: block;
+    animation: apparait .5s ease;
 }
 
-.dot { width: 12px; height: 12px; border-radius: 50%; }
-.rouge { background: #cc0000; }
-.jaune { background: #c4a000; }
-.vert  { background: #4e9a06; }
+@keyframes apparait {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 
-.term-titre {
-  margin-left: auto;
-  margin-right: auto;
-  color: #d3d7cf;
-  font: 13px ui-monospace, monospace;
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
-.term-corps {
-  margin: 0;
-  padding: 1.5rem;
-  color: #eeeeec;
-  font: 15px/1.7 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  white-space: pre-wrap;
-  overflow-x: auto;
+.titre-page {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--texte);
 }
 
-/* Couleurs syntaxiques (palette Tango, défaut de GNOME Terminal sous Debian) */
-.prompt  { color: #8ae234; font-weight: bold; }
-.chemin  { color: #729fcf; font-weight: bold; }
-.cmd     { color: #eeeeec; }
-.option  { color: #34e2e2; }
-.chaine  { color: #e9b96e; }
-.titre   { color: #fce94f; font-weight: bold; font-size: 1.3em; }
-.cle     { color: #ad7fa8; }
-
-.curseur {
-  display: inline-block;
-  width: .6em;
-  height: 1.1em;
-  background: #eeeeec;
-  vertical-align: text-bottom;
-  animation: clignote 1s steps(1) infinite;
+.titre-page.grand {
+    font-size: clamp(3rem, 9vw, 7rem);
+    border-bottom: none;
+    margin-bottom: 1.5rem;
 }
 
-@keyframes clignote { 50% { opacity: 0; } }
-
-section { margin-bottom: 4rem; }
-
-h2 {
-  font-size: .85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--violet-texte);
-  margin-bottom: 1.5rem;
-  padding-bottom: .5rem;
-  border-bottom: 1px solid var(--bordure);
+.sous-titre {
+    font-size: .95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin: 3rem 0 1.25rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--texte);
 }
 
-.bloc { margin-bottom: 2rem; }
-.bloc h3 { font-size: 1.15rem; font-weight: 600; }
-.meta { color: var(--discret); font-size: .92rem; }
-.bloc ul { margin-top: .6rem; padding-left: 1.2rem; }
-.bloc li + li { margin-top: .25rem; }
+.intro {
+    max-width: 60ch;
+    font-size: 1.05rem;
+    margin-bottom: 3rem;
+}
 
-.liste { list-style: none; }
-.liste li { padding: .4rem 0; border-bottom: 1px solid var(--bordure); }
+.meta {
+    color: var(--discret);
+    font-size: .92rem;
+}
 
-a { color: var(--violet-texte); }
+.espace {
+    margin-top: 1rem;
+}
+
+a {
+    color: var(--violet);
+}
+
+/* ---------- Blocs : cadre noir et ombre violette ---------- */
+
+.bloc {
+    background: var(--fond-bloc);
+    border: 2px solid var(--texte);
+    box-shadow: 6px 6px 0 var(--violet);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.bloc h3 {
+    font-size: 1.1rem;
+    margin-bottom: .25rem;
+}
+
+.bloc ul {
+    margin-top: .6rem;
+    padding-left: 1.2rem;
+}
+
+.bloc li+li {
+    margin-top: .3rem;
+}
+
+.n-bloc {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--violet);
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ---------- Tuiles d'accueil ---------- */
+
+.tuile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+    padding: 1.5rem;
+    border: 2px solid var(--texte);
+    background: var(--fond-bloc);
+    color: var(--texte);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+.tuile .n {
+    font-size: 2.8rem;
+    color: var(--violet);
+    transition: color .2s;
+}
+
+.tuile:hover,
+.tuile:focus-visible {
+    background: var(--violet);
+    color: #ffffff;
+    transform: translate(-4px, -4px);
+    box-shadow: 6px 6px 0 var(--texte);
+    outline: none;
+}
+
+.tuile:hover .n,
+.tuile:focus-visible .n {
+    color: #ffffff;
+}
+
+/* ---------- Listes et compétences ---------- */
+
+.liste {
+    list-style: none;
+}
+
+.liste li {
+    padding: .6rem 0;
+    border-bottom: 1px solid var(--texte);
+}
 
 .technos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-  list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    list-style: none;
 }
 
 .technos li {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  background: var(--tag-fond);
-  border: 1px solid var(--bordure);
-  padding: .35rem .8rem .35rem .5rem;
-  border-radius: 999px;
-  font-size: .92rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: #ffffff;
+    border: 1.5px solid var(--texte);
+    padding: .35rem .75rem .35rem .5rem;
+    font-size: .9rem;
 }
 
-.technos img { object-fit: contain; }
+.technos img {
+    object-fit: contain;
+}
+
+/* ---------- Terminal : seul élément sombre, en référence à GNOME Terminal ---------- */
+
+.terminal {
+    background: #111111;
+    border: 2px solid var(--texte);
+    box-shadow: 6px 6px 0 var(--violet);
+    margin-bottom: 3rem;
+    overflow: hidden;
+}
+
+.term-bar {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem .9rem;
+    background: #2e2e2e;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.rouge {
+    background: #cc0000;
+}
+
+.jaune {
+    background: #c4a000;
+}
+
+.vert {
+    background: #4e9a06;
+}
+
+.term-titre {
+    margin: 0 auto;
+    color: #d3d7cf;
+    font-size: 13px;
+}
+
+.term-corps {
+    margin: 0;
+    padding: 1.5rem;
+    color: #eeeeec;
+    font: 14px/1.7 var(--police);
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+.prompt {
+    color: #8ae234;
+    font-weight: bold;
+}
+
+.chemin {
+    color: #729fcf;
+    font-weight: bold;
+}
+
+.cmd {
+    color: #eeeeec;
+}
+
+.option {
+    color: #34e2e2;
+}
+
+.chaine {
+    color: #e9b96e;
+}
+
+.cle {
+    color: #ad7fa8;
+}
+
+.curseur {
+    display: inline-block;
+    width: .6em;
+    height: 1.1em;
+    background: #eeeeec;
+    vertical-align: text-bottom;
+    animation: clignote 1s steps(1) infinite;
+}
+
+@keyframes clignote {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ---------- Canvas de transition ---------- */
+
+#transition {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    display: none;
+}
+
+/* ---------- Préférences d'accessibilité ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .progress { transition: none; }
-  .curseur { animation: none; }
+    html {
+        scroll-behavior: auto;
+    }
+
+    .page.active {
+        animation: none;
+    }
+
+    .curseur {
+        animation: none;
+    }
+
+    .nav,
+    .nav a,
+    .tuile {
+        transition: none;
+    }
 }
+
+/* ---------- Mobile : navigation en barre horizontale ---------- */
 
 @media (max-width: 700px) {
   body { flex-direction: column; }
 
-  nav {
+  .nav {
     position: sticky;
+    top: 0;
     width: 100%;
     height: auto;
     flex-direction: row;
-    flex-wrap: wrap;
-    padding: .75rem 1rem;
-    z-index: 1;
+    border-right: none;
+    border-bottom: 2px solid var(--texte);
+    padding: 0;
+    z-index: 50;
   }
 
-  nav a { padding: .4rem .6rem; font-size: .9rem; }
+  .nav:hover,
+  .nav:focus-within { width: 100%; }
 
-  .progress {
-    right: auto;
-    top: auto;
-    bottom: 0;
-    left: 0;
-    width: calc(var(--p, 0) * 100%);
-    height: 4px;
+  .nav-logo { display: none; }
+
+  .nav a {
+    flex: 1;
+    justify-content: center;
+    padding: .8rem .25rem;
+    border-left: none;
+    border-bottom: 4px solid transparent;
   }
 
-  main { padding: 2.5rem 1.25rem; }
-}
+  .nav a .label { display: none; }
+  .nav a.active,
+  .nav a:hover { border-bottom-color: var(--violet); border-left-color: transparent; }
 
-.technos li {
-  color: #ffffff;
-}
-
-
-h2 {
-  color: var(--texte);
-}
-
-a {
-  color: var(--texte);
-  text-decoration: underline;
-}
-
-/* Nav : survol et lien actif lisibles sur le fond sombre */
-nav a:hover,
-nav a:focus-visible {
-  background: var(--jaune);
-  color: #ffffff;
-}
-
-nav a.active {
-  color: var(--fond);
-  font-weight: 600;
-}
-
-/* Barre de progression : visible sur le fond sombre de la nav */
-.progress {
-  background: var(--discret);
+  main {
+    padding: 2.5rem 1.25rem;
+  }
 }
